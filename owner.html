@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Study Flair · Owner</title>
+<style>
+:root{--bg:#F2F5F8;--s:#fff;--ink:#10202C;--mut:#566877;--line:#D3DCE4;--gold:#DDAA45;--acc:#C8372D;--ok:#1B7F4B}
+@media(prefers-color-scheme:dark){:root{--bg:#0B121A;--s:#131F2D;--ink:#EDF2F7;--mut:#9DADBD;--line:#293E52;--gold:#EBC15E;--acc:#FF6B58;--ok:#5DD39A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;padding:20px 14px 60px}
+main{max-width:560px;margin:0 auto}h1{margin:0;font-size:26px}h2{margin:0 0 4px;font-size:19px}p{margin:6px 0;color:var(--mut);font-size:14px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:96px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:700 15px system-ui,"Segoe UI",Arial,sans-serif;cursor:pointer;margin:10px 8px 0 0}
+button.g{background:none;color:var(--ink);border:1px solid var(--line)}button.ok{background:var(--ok)}button.gold{background:var(--gold);color:#1B1405}
+.st{font-size:14px;margin-top:10px}.bad{color:var(--acc)}.good{color:var(--ok)}
+#code{font:600 13px/1.4 ui-monospace,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px dashed var(--gold);border-radius:10px;padding:12px;margin-top:8px;user-select:all}
+.hist{font-size:13px;color:var(--mut);margin:8px 0 0;padding:0;list-style:none}.hist li{padding:6px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}a{color:inherit}
+</style></head><body><main>
+<h1>👑 Study Flair · Owner</h1>
+<p>Only you should use this page. Everything here is locked with your password.</p>
+
+<div class="card" id="lock">
+ <h2>Enter your owner password</h2>
+ <input type="password" id="pw" autocomplete="current-password" placeholder="Owner password">
+ <button class="gold" id="un">Unlock</button><div class="st" id="lst"></div>
+</div>
+
+<div id="app" hidden>
+ <div class="card">
+  <h2>1 · Give a learner their code</h2>
+  <p>When a learner pays, they tap <b>Send proof on WhatsApp</b> in the app. Check the money reached your M-PESA, then paste their WhatsApp message here.</p>
+  <label>Their message (or just their device ID)</label>
+  <textarea id="msg" placeholder="Hello, I have paid KES 100 for the Study Flair term pass.&#10;My device ID: K7QM-2XDA"></textarea>
+  <label>Term</label><select id="trm"></select>
+  <div id="cus" hidden><label>Last day of access</label><input type="date" id="exd"></div>
+  <button class="ok" id="mk">Make code</button><div class="st" id="mst"></div>
+  <div id="out" hidden>
+   <div id="code"></div>
+   <button class="gold" id="cp">Copy code</button><a id="wa" target="_blank" rel="noopener"><button class="g" type="button">Reply on WhatsApp</button></a>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>2 · Your owner copy</h2>
+  <p>Makes <b>this device</b> unlimited and free: every feature, no payment, no expiry. Do this on each phone or computer you use, from the same website address as the app.</p>
+  <button class="gold" id="ow">Unlock this device as owner</button><div class="st" id="ost"></div>
+  <a id="open" href="index.html" hidden><button class="ok" type="button">Open Study Flair →</button></a>
+ </div>
+
+ <div class="card">
+  <h2>Codes you have given</h2>
+  <ul class="hist" id="hist"></ul>
+ </div>
+
+ <div class="card">
+  <h2>Change password</h2>
+  <p>This downloads a new copy of <code>owner.html</code>. Replace the old file on your website with it. Use at least 10 characters.</p>
+  <input type="password" id="np" autocomplete="new-password" placeholder="New password"><button class="g" id="cpw">Download new owner.html</button><div class="st" id="pst"></div>
+ </div>
+</div>
+</main>
+<script type="application/json" id="vault">{"s":"Aeuqo3WEyqFAYRhHEpWsSQ==","i":"ONMfBPuMb5g2QBV/","c":"cTcdM86xNS5yjqS+K/FcBGeyTZGt19pPQTLOEye21AVnFK/CY9JlAuGy0Llq3c9TvBNbRzRYCaEDwB6QbX5p3cF2aZoWgPTzCyc/ogDRKd4akGGBcSP/trcnjoVRR8lRItmuL1GVIoDVCPRCT9jd0W928AqciABTTuOf6undztqiXt7d0FzWT5E02ShMzZvzWJ1tQOxFDFy+wA=="}</script>
+<script>
+/* TERMS: edit to match the official school calendar (add next year's before it is needed).
+   A code lasts until the end of the term plus GRACE days. Paying in the holidays buys the coming term. */
+const GRACE=7;
+const TERMS=[
+ {label:"Term 1 2027",end:"2027-04-02"},
+ {label:"Term 2 2027",end:"2027-08-06"},
+ {label:"Term 3 2027",end:"2027-10-29"}
+];
+const PRICE=100;
+const $=s=>document.querySelector(s),enc=new TextEncoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const un64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const b64u=b=>b64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const endMs=t=>Date.parse(t.end+"T23:59:59+03:00")+GRACE*864e5;
+const dfmt=ms=>new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let priv=null; /* the signing key, only in memory after you unlock */
+let PRISTINE="";addEventListener("DOMContentLoaded",()=>{PRISTINE="<!DOCTYPE html>\n"+document.documentElement.outerHTML});
+
+async function kdf(pass,salt,usage){const base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,usage)}
+async function openVault(pass){const v=JSON.parse($("#vault").textContent);
+ const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(v.i)},await kdf(pass,un64(v.s),["decrypt"]),un64(v.c));
+ priv=await crypto.subtle.importKey("pkcs8",raw,{name:"ECDSA",namedCurve:"P-256"},true,["sign"]);return raw}
+
+$("#un").onclick=async()=>{const st=$("#lst");st.className="st";st.textContent="Unlocking…";
+ try{await openVault($("#pw").value);$("#lock").hidden=true;$("#app").hidden=false;init()}
+ catch(e){st.className="st bad";st.textContent="Wrong password."}};
+$("#pw").onkeydown=e=>{if(e.key==="Enter")$("#un").click()};
+
+async function mint(dev,e,label,mp,owner){
+ const p=b64u(enc.encode([dev,e.toString(36),label,mp||"",owner?"1":""].join("|")));
+ const sig=await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},priv,enc.encode(p));
+ return p+"."+b64u(sig)}
+
+function init(){
+ const auto=TERMS.findIndex(t=>endMs(t)>=Date.now());
+ $("#trm").innerHTML=TERMS.map((t,i)=>`<option value="${i}" ${i===auto?"selected":""}>${t.label} · until ${dfmt(endMs(t))}</option>`).join("")+`<option value="c" ${auto<0?"selected":""}>Other (choose a date)</option>`;
+ const cs=()=>$("#cus").hidden=$("#trm").value!=="c";$("#trm").onchange=cs;cs();
+ if(auto<0)$("#mst").textContent="All the terms in this file have ended. Pick “Other” and choose a date, or ask to have next year’s terms added.";
+ hist();ownerState()}
+
+function hist(){let h=[];try{h=JSON.parse(lsGet("sfissued")||"[]")}catch(e){}
+ $("#hist").innerHTML=h.length?h.map(x=>`<li><b>${x.dev}</b> · ${x.term} · until ${dfmt(x.e)}${x.mp?" · M-PESA "+x.mp:""}<br>${dfmt(x.at)}</li>`).join(""):"<li>None yet.</li>"}
+
+$("#mk").onclick=async()=>{const st=$("#mst");st.className="st";
+ try{const t=$("#msg").value.toUpperCase();
+  const m=t.match(/DEVICE\s*ID\W{0,6}([A-Z0-9]{4})-?([A-Z0-9]{4})/)||t.match(/\b([A-HJ-NP-Z2-9]{4})-([A-HJ-NP-Z2-9]{4})\b/)||t.replace(/\s/g,"").match(/^([A-HJ-NP-Z2-9]{4})-?([A-HJ-NP-Z2-9]{4})$/);
+  if(!m)throw new Error("I can’t find a device ID in that. It looks like K7QM-2XDA and is in the learner’s message.");
+  const dev=m[1]+m[2];if(!/^[A-HJ-NP-Z2-9]{8}$/.test(dev))throw new Error("That device ID has letters that can’t occur (I, O, 0 or 1). Ask the learner to copy it from the app.");
+  const mp=((t.match(/\b([A-Z0-9]{10})\s+CONFIRMED/)||t.match(/M-?PESA\s*CODE\W{0,4}([A-Z0-9]{10})\b/)||[])[1])||"";
+  let e,label;if($("#trm").value==="c"){if(!$("#exd").value)throw new Error("Choose the last day of access.");e=Date.parse($("#exd").value+"T23:59:59+03:00");label="Term pass"}else{const T=TERMS[+$("#trm").value];e=endMs(T);label=T.label}
+  if(!(e>Date.now()))throw new Error("That term has already ended. Choose another.");
+  let h=[];try{h=JSON.parse(lsGet("sfissued")||"[]")}catch(_){}
+  const dup=mp&&h.find(x=>x.mp===mp&&x.dev!==dev);
+  const tok=await mint(dev,e,label,mp,false);
+  h.unshift({dev:dev.slice(0,4)+"-"+dev.slice(4),term:label,e,mp,at:Date.now()});lsSet("sfissued",JSON.stringify(h.slice(0,300)));hist();
+  $("#code").textContent=tok;$("#out").hidden=false;
+  $("#wa").href="https://wa.me/?text="+encodeURIComponent("Thank you! Your Study Flair pass is ready ("+label+").\nOpen the app, tap the 🔓 Free button, paste this code in the box and tap Activate:\n\n"+tok);
+  st.className="st good";st.textContent="✓ Code made for "+dev.slice(0,4)+"-"+dev.slice(4)+", valid until "+dfmt(e)+"."+(dup?" ⚠️ That M-PESA code was already used for another device ("+dup.dev+"). Check before you send it.":"")+(!mp?" (No M-PESA code found in the message.)":"")}
+ catch(err){st.className="st bad";st.textContent=err.message;$("#out").hidden=true}};
+$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText($("#code").textContent);$("#cp").textContent="Copied ✓"}catch(e){const r=document.createRange();r.selectNodeContents($("#code"));getSelection().removeAllRanges();getSelection().addRange(r);$("#cp").textContent="Selected, press copy"}setTimeout(()=>$("#cp").textContent="Copy code",1500)};
+
+function ownerState(){const l=lsGet("sflic");$("#ost").className="st";$("#ost").textContent=l?"This device already has a pass saved. Tap the button to make it an owner copy.":"";}
+$("#ow").onclick=async()=>{const st=$("#ost");st.className="st";
+ try{let dev=lsGet("sfdev");if(!/^[A-HJ-NP-Z2-9]{8}$/.test(dev||"")){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";dev=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>A[x%32]).join("");lsSet("sfdev",dev)}
+  const tok=await mint(dev,4102444800000,"Owner copy","",true);lsSet("sflic",tok);
+  if(lsGet("sflic")!==tok)throw new Error("This browser won’t save data here. Open this page from your website address, not from a file.");
+  st.className="st good";st.textContent="✓ This device is now an owner copy.";$("#open").hidden=false}
+ catch(e){st.className="st bad";st.textContent=e.message}};
+
+$("#cpw").onclick=async()=>{const st=$("#pst"),np=$("#np").value;st.className="st";
+ try{if(np.length<10)throw new Error("Use at least 10 characters.");
+  const raw=await crypto.subtle.exportKey("pkcs8",priv),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await kdf(np,salt,["encrypt"]),raw);
+  const nv=JSON.stringify({s:b64(salt),i:b64(iv),c:b64(ct)});
+  const html=PRISTINE.replace(/(<script type="application\/json" id="vault">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+nv+b);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="owner.html";a.click();
+  st.className="st good";st.textContent="✓ Downloaded. Upload it over the old owner.html, then use the new password."}
+ catch(e){st.className="st bad";st.textContent=e.message}};
+</script></body></html>
